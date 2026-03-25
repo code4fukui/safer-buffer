@@ -1,31 +1,53 @@
 # safer-buffer
-日本語のREADMEはこちらです: [README.ja.md](README.ja.md)
 
-Modern Buffer API polyfill without footguns, working on Node.js from 0.8 to current.
+Modern Buffer API polyfill without footguns
 
-## How to use?
+**Live demo**: https://code4fukui.github.io/safer-buffer/safer.js";/
 
-```js
-import { Buffer } from "https://code4fukui.github.io/safer-buffer/safer.js";
-```
+**Version**: 2.1.2
 
-First, port all `Buffer()` and `new Buffer()` calls to `Buffer.alloc()` and `Buffer.from()` API.
+## Technology Stack
 
-Then, to achieve compatibility with outdated Node.js versions (`<4.5.0` and 5.x `<5.10.0`), use
-`const Buffer = require('safer-buffer').Buffer` in all files where you make calls to the new
-Buffer API. _Use `var` instead of `const` if you need that for your Node.js version range support._
+**Node.js / NPM Packages:**
 
-Also, see the
-[porting Buffer](https://github.com/ChALkeR/safer-buffer/blob/master/Porting-Buffer.md) guide.
+- `standard@^11.0.1`
+- `tape@^4.9.0`
 
-## Do I need it?
 
-Hopefully, not — dropping support for outdated Node.js versions should be fine nowdays, and that
-is the recommended path forward. You _do_ need to port to the `Buffer.alloc()` and `Buffer.from()`
-though.
+## Installation & Setup
 
-See the [porting guide](https://github.com/ChALkeR/safer-buffer/blob/master/Porting-Buffer.md)
-for a better description.
+### Prerequisites
+
+- Node.js (v16 or higher)
+- Npm
+
+### Steps
+
+1. Clone the repository
+
+   ```bash
+   git clone https://github.com/code4fukui/safer-buffer.git
+   cd safer-buffer
+   ```
+
+2. Install dependencies
+
+   ```bash
+   npm install
+   ```
+
+3. Run the project
+
+
+## Available Commands
+
+- `npm run browserify-test` — browserify --external tape tests.js > browserify-tests.js && tape browserify-tests.js
+- `npm run test` — standard && tape tests.js
+
+## Contributing
+
+Contributions are welcome. Please open an issue or pull request on GitHub.
 
 ## License
-This project is licensed under the [MIT License](LICENSE).
+
+MIT License. See [LICENSE](./LICENSE) for details.
